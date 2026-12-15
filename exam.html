@@ -1,0 +1,1435 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>اختبار الفيزياء التفاعلي — الدفع والزخم والشغل والطاقة والآلات</title>
+<style>
+:root{
+  --bg:#0b1220;
+  --panel:#121e30;
+  --panel2:#18283e;
+  --line:#2a3b53;
+  --txt:#f4f7fb;
+  --muted:#a9b7c9;
+  --accent:#62d6c5;
+  --ok:#34d399;
+  --bad:#f87171;
+  --warn:#fbbf24;
+  --shadow:rgba(0,0,0,.18);
+}
+:root.light{
+  --bg:#f2f5f9;
+  --panel:#fff;
+  --panel2:#eaf0f6;
+  --line:#d6e0eb;
+  --txt:#17283d;
+  --muted:#64748b;
+  --accent:#087f70;
+  --ok:#059669;
+  --bad:#dc2626;
+  --warn:#d97706;
+  --shadow:rgba(25,45,70,.08);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:linear-gradient(145deg,var(--bg),var(--panel2) 65%,var(--bg));
+  color:var(--txt);
+  font-family:Tahoma,Arial,sans-serif;
+  min-height:100vh;
+  line-height:1.7;
+  transition:.2s;
+}
+header{
+  padding:20px 5vw 14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--line);
+  background:rgba(18,30,48,.55);
+  backdrop-filter:blur(6px);
+}
+:root.light header{background:rgba(255,255,255,.75)}
+.brand{font-size:14px;color:var(--muted)}
+.brand b{color:var(--accent);font-size:17px}
+.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn,.theme,.back{
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:var(--txt);
+  padding:10px 16px;
+  border-radius:11px;
+  cursor:pointer;
+  font-size:14px;
+  font-family:inherit;
+  transition:.15s;
+}
+.btn:hover,.theme:hover,.back:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{
+  background:var(--accent);
+  color:#07131a;
+  border-color:var(--accent);
+  font-weight:bold;
+}
+:root.light .btn.primary{color:#ffffff}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+main{width:min(1040px,92%);margin:24px auto 64px}
+.view{display:none}
+.view.active{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.page-title{font-size:clamp(26px,4.5vw,38px);margin:8px 0 6px}
+.subtitle{color:var(--muted);margin:0 0 22px;font-size:15px}
+
+.stats-bar{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:12px;
+  margin-bottom:22px;
+}
+.stat-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:14px 16px;
+  box-shadow:0 5px 16px var(--shadow);
+}
+.stat-card small{display:block;color:var(--muted);font-size:12px}
+.stat-card strong{font-size:22px;color:var(--accent)}
+
+.controls-box{
+  background:linear-gradient(110deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:20px;
+  box-shadow:0 6px 20px var(--shadow);
+}
+.controls-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:14px;
+  margin-bottom:16px;
+}
+label.field-label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+select,input[type="text"]{
+  width:100%;
+  padding:11px 13px;
+  border-radius:11px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--txt);
+  font-family:inherit;
+  font-size:14px;
+}
+:root.light select,:root.light input[type="text"]{background:#f8fafc}
+select:focus,input[type="text"]:focus{outline:none;border-color:var(--accent)}
+
+.mode-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.mode-pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:var(--txt);
+  padding:8px 14px;
+  border-radius:999px;
+  cursor:pointer;
+  font-size:13px;
+}
+.pill.active{
+  border-color:var(--accent);
+  background:var(--panel2);
+  color:var(--accent);
+  font-weight:bold;
+}
+
+.quiz-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.progress-wrap{
+  flex:1;
+  min-width:200px;
+  height:10px;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:999px;
+  overflow:hidden;
+}
+.progress-bar{
+  height:100%;
+  width:0%;
+  background:var(--accent);
+  transition:width .25s ease;
+}
+
+.question-card{
+  background:linear-gradient(120deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:24px;
+  box-shadow:0 8px 24px var(--shadow);
+}
+.q-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+  font-size:13px;
+  color:var(--muted);
+}
+.q-badge{
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:var(--accent);
+  padding:4px 12px;
+  border-radius:999px;
+  font-weight:bold;
+  font-size:12px;
+}
+.q-text{
+  font-size:clamp(18px,2.5vw,22px);
+  font-weight:bold;
+  margin:8px 0 18px;
+  color:var(--txt);
+}
+
+.options-list{display:grid;gap:11px}
+.option-btn{
+  width:100%;
+  text-align:right;
+  padding:14px 16px;
+  border-radius:13px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:var(--txt);
+  font-family:inherit;
+  font-size:15px;
+  cursor:pointer;
+  transition:.15s;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.option-btn:hover:not(:disabled){
+  border-color:var(--accent);
+  background:var(--panel2);
+  transform:translateX(-2px);
+}
+.option-btn.selected{
+  border-color:var(--accent);
+  background:var(--panel2);
+  box-shadow:0 0 0 1px var(--accent);
+}
+.option-btn.correct{
+  border-color:var(--ok);
+  background:rgba(52,211,153,.14);
+}
+.option-btn.wrong{
+  border-color:var(--bad);
+  background:rgba(248,113,113,.14);
+}
+.option-btn:disabled{cursor:default}
+
+.symbols-bar{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin:10px 0 12px;
+}
+.sym-btn{
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:var(--accent);
+  padding:6px 11px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:14px;
+  font-family:Tahoma,Arial,sans-serif;
+}
+.sym-btn:hover{border-color:var(--accent);background:var(--panel2)}
+
+.feedback{
+  margin-top:16px;
+  padding:15px 17px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  display:none;
+}
+.feedback.show{display:block;animation:fade .2s ease}
+.feedback.ok{border-color:var(--ok)}
+.feedback.bad{border-color:var(--bad)}
+.feedback-title{font-weight:bold;margin-bottom:6px;font-size:15px}
+.feedback.ok .feedback-title{color:var(--ok)}
+.feedback.bad .feedback-title{color:var(--bad)}
+.steps-box{
+  margin-top:8px;
+  padding-top:8px;
+  border-top:1px dashed var(--line);
+  color:var(--muted);
+  font-size:14px;
+  white-space:pre-line;
+}
+
+.q-actions{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+
+.review-item{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:12px;
+}
+.review-item.ok{border-right:5px solid var(--ok)}
+.review-item.bad{border-right:5px solid var(--bad)}
+
+.ref-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:12px;
+  margin-top:14px;
+}
+.ref-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:12px 14px;
+  font-size:14px;
+}
+.ref-card b{color:var(--accent);display:block;margin-bottom:4px}
+
+@media(max-width:600px){
+  main{width:94%;margin-top:14px}
+  .question-card,.controls-box{padding:16px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>PHYSICS QUIZ</b> · اختبار الفيزياء التفاعلي</div>
+  <div class="top-actions">
+    <span class="brand" id="bankCounterHeader">بنك الأسئلة: جاري التحميل...</span>
+    <button class="btn" onclick="openRefView()">الـ 15 معادلة والمصطلحات</button>
+    <button class="theme" id="themeBtn" onclick="toggleTheme()">☀ الوضع الفاتح</button>
+  </div>
+</header>
+
+<main>
+  <!-- شاشة الإعداد والبدء -->
+  <section id="setupView" class="view active">
+    <h1 class="page-title">اختبار الفيزياء التفاعلي</h1>
+    <p class="subtitle">جميع الأسئلة والمعادلات والتعريفات مستمدة مباشرة من ملفاتك الدراسية (الدفع والزخم، والشغل والطاقة والقدرة والآلات) بدون أي إضافات خارجية.</p>
+
+    <div class="stats-bar">
+      <div class="stat-card"><small>إجمالي الأسئلة المتاحة</small><strong id="totalQuestionsStat">0</strong></div>
+      <div class="stat-card"><small>المعادلات المعتمدة</small><strong>15 معادلة</strong></div>
+      <div class="stat-card"><small>عدد الأسئلة في كل جولة</small><strong id="roundSizeStat">10 أسئلة</strong></div>
+      <div class="stat-card"><small>الأسئلة المكتملة في البنك</small><strong id="solvedBankStat">0</strong></div>
+    </div>
+
+    <div class="controls-box">
+      <div class="controls-grid">
+        <div>
+          <label class="field-label" for="topicSelect">اختر الموضوع / الفصل</label>
+          <select id="topicSelect">
+            <option value="all">جميع المواضيع (الدفع والزخم + الشغل والطاقة والآلات)</option>
+            <option value="momentum_impulse">الدفع والزخم ونظرية الدفع - الزخم والوسادة الهوائية</option>
+            <option value="collision_recoil">النظام المغلق والمعزول والتصادم والارتداد</option>
+            <option value="work_energy_power">الشغل والنظام والمحيط والطاقة الحركية والقدرة</option>
+            <option value="machines_efficiency">الآلات والفائدة الميكانيكية (MA و IMA) والكفاءة</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="field-label" for="typeSelect">نوع الأسئلة في الجولة</label>
+          <select id="typeSelect">
+            <option value="mixed_end_write">جولة 10 أسئلة (9 اختياري + العاشر كتابة معادلة/مصطلح)</option>
+            <option value="all_questions">اختبار شامل بكل الأسئلة المتاحة دفعة واحدة</option>
+            <option value="mcq_only">أسئلة اختيار من متعدد و"ضع المصطلح" فقط</option>
+            <option value="write_only">أسئلة الكتابة المباشرة (كتابة المعادلة أو المصطلح)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="field-label" for="countSelect">عدد الأسئلة للجولة المخصصة</label>
+          <select id="countSelect">
+            <option value="10" selected>10 أسئلة عشوائية</option>
+            <option value="15">15 سؤالاً عشوائياً</option>
+            <option value="20">20 سؤالاً عشوائياً</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mode-row">
+        <div class="mode-pills">
+          <button class="pill active" id="modeInstant" onclick="setAnswerMode('instant')">تصحيح فوري بعد كل سؤال</button>
+          <button class="pill" id="modeEnd" onclick="setAnswerMode('end')">تصحيح نهائي بعد إنهاء الجولة</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" onclick="resetSolvedProgress()">تصفير سجل التقدم</button>
+          <button class="btn primary" onclick="startQuiz()">ابدأ الاختبار الآن</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- شاشة الاختبار -->
+  <section id="quizView" class="view">
+    <div class="quiz-top">
+      <button class="back" style="margin:0" onclick="backToSetup()">← تغيير الإعدادات</button>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <div id="quizCounterText" style="font-size:14px;color:var(--muted)">السؤال 1 من 10</div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-meta">
+        <span class="q-badge" id="qCategoryBadge">الموضوع</span>
+        <span id="qTypeLabel">نوع السؤال</span>
+        <span id="qScoreLive">الدرجة الحالية: 0</span>
+      </div>
+
+      <div class="q-text" id="questionText">نص السؤال</div>
+
+      <div id="optionsContainer" class="options-list"></div>
+
+      <div id="writeContainer" style="display:none">
+        <label class="field-label" for="writeInput">اكتب إجابتك هنا (يمكنك استخدام أزرار الرموز أدناه):</label>
+        <div class="symbols-bar" id="symbolsBar"></div>
+        <input type="text" id="writeInput" placeholder="اكتب المعادلة أو المصطلح أو الناتج..." onkeydown="if(event.key==='Enter')submitCurrentAnswer()">
+      </div>
+
+      <div id="feedbackBox" class="feedback">
+        <div class="feedback-title" id="feedbackTitle"></div>
+        <div id="feedbackAnswer"></div>
+        <div class="steps-box" id="feedbackSteps"></div>
+      </div>
+
+      <div class="q-actions">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn primary" id="checkBtn" onclick="submitCurrentAnswer()">تحقق من الإجابة</button>
+          <button class="btn" id="skipBtn" onclick="skipQuestion()">تخطي السؤال</button>
+        </div>
+        <button class="btn primary" id="nextBtn" style="display:none" onclick="nextQuestion()">السؤال التالي ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- شاشة النتيجة والمراجعة -->
+  <section id="resultView" class="view">
+    <h1 class="page-title">نتيجة الاختبار والمراجعة التفصيلية</h1>
+    <p class="subtitle" id="resultSummaryText"></p>
+
+    <div class="stats-bar">
+      <div class="stat-card"><small>الدرجة النهائية</small><strong id="finalScoreText">0 / 0</strong></div>
+      <div class="stat-card"><small>النسبة المئوية</small><strong id="finalPercentText">0%</strong></div>
+      <div class="stat-card"><small>الإجابات الصحيحة</small><strong id="finalCorrectText" style="color:var(--ok)">0</strong></div>
+      <div class="stat-card"><small>الإجابات الخاطئة / المتروكة</small><strong id="finalWrongText" style="color:var(--bad)">0</strong></div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
+      <button class="btn primary" onclick="startQuiz()">جولة جديدة عشوائية</button>
+      <button class="btn" onclick="backToSetup()">العودة للإعدادات</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+
+  <!-- شاشة مرجع الـ 15 معادلة والمصطلحات من الملفات -->
+  <section id="refView" class="view">
+    <button class="back" onclick="backFromRef()">← رجوع</button>
+    <h1 class="page-title">الـ 15 معادلة والمصطلحات الواردة في أوراقك</h1>
+    <p class="subtitle">جميع المعادلات مكتوبة نصياً بعلامات الضرب (×) والقسمة (÷) والطرح (−) والجمع (+) كما وردت في الملخصات والمسائل.</p>
+    <div class="ref-grid" id="equationsRefGrid"></div>
+  </section>
+</main>
+
+<script>
+const EQ_LIST = [
+  "p = m × v",
+  "m = p ÷ v",
+  "F × Δt = p_f − p_i",
+  "p_1 + p_2 = p'_1 + p'_2",
+  "m_1 × v_1 + m_2 × v_2 = m_1 × v'_1 + m_2 × v'_2",
+  "m_1 × v_1 + m_2 × v_2 = (m_1 + m_2) × v'_1,2",
+  "p_1 = −p_2",
+  "m_1 × v_1 = −m_2 × v_2",
+  "W = F × d",
+  "W = F × d × cos θ",
+  "KE = 1/2 × m × v²",
+  "W = ΔKE = 1/2 × m × v_f² − 1/2 × m × v_i²",
+  "P = W ÷ t",
+  "MA = F_r ÷ F_e",
+  "IMA = d_e ÷ d_r"
+];
+
+const TERMS_LIST = [
+  "الدفع",
+  "الزخم (الزخم الخطي)",
+  "نظرية الدفع - الزخم",
+  "النظام المغلق",
+  "النظام المعزول",
+  "قانون حفظ الزخم",
+  "الوسادة الهوائية",
+  "الارتداد",
+  "الشغل",
+  "النظام",
+  "المحيط الخارجي",
+  "الطاقة الحركية",
+  "نظرية الشغل - الطاقة",
+  "القدرة",
+  "الآلة البسيطة والمركبة",
+  "الفائدة الميكانيكية (MA)",
+  "الفائدة الميكانيكية المثالية (IMA)",
+  "كفاءة الآلة (e)",
+  "الآلة المركبة",
+  "العجلة والمحور"
+];
+
+function pickEqDistractors(correctEq, count = 3){
+  const pool = EQ_LIST.filter(eq => eq !== correctEq);
+  return shuffle(pool).slice(0, count);
+}
+
+function pickTermDistractors(correctTerm, count = 3){
+  const pool = TERMS_LIST.filter(t => t !== correctTerm);
+  return shuffle(pool).slice(0, count);
+}
+
+function shuffle(arr){
+  const copy = [...arr];
+  for(let i = copy.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+const QUESTION_BANK = [
+  {
+    id:"q1", topic:"momentum_impulse", topicName:"الدفع والزخم", type:"mcq",
+    prompt:"ضع المصطلح المناسب للتعريف التالي: «حاصل ضرب متوسط القوة المؤثرة في جسم في زمن تأثير القوة، ويُقاس بوحدة N·s».",
+    options: shuffle(["الدفع", ...pickTermDistractors("الدفع")]),
+    answer:"الدفع",
+    accepted:["الدفع"],
+    steps:"حسب ملخص الدفع والزخم: الدفع يساوي حاصل ضرب متوسط القوة المؤثرة في جسم في زمن تأثير القوة ويُقاس بوحدة N·s."
+  },
+  {
+    id:"q2", topic:"momentum_impulse", topicName:"الدفع والزخم", type:"mcq",
+    prompt:"ضع المصطلح المناسب للتعريف التالي: «حاصل ضرب كتلة الجسم (m) في سرعته المتجهة (v)، ويُقاس بوحدة kg·m/s».",
+    options: shuffle(["الزخم (الزخم الخطي)", ...pickTermDistractors("الزخم (الزخم الخطي)")]),
+    answer:"الزخم (الزخم الخطي)",
+    accepted:["الزخم (الزخم الخطي)", "الزخم", "الزخم الخطي"],
+    steps:"الزخم (الزخم الخطي) = الكتلة × السرعة المتجهة، ووحدة قياسه kg·m/s، وهو كمية متجهة لأن السرعة كمية متجهة."
+  },
+  {
+    id:"q3", topic:"momentum_impulse", topicName:"الدفع والزخم", type:"mcq",
+    prompt:"اختر المعادلة الصحيحة لحساب الزخم الخطي (p) من المعادلات التالية:",
+    options: shuffle(["p = m × v", ...pickEqDistractors("p = m × v")]),
+    answer:"p = m × v",
+    accepted:["p = m × v", "p=m×v", "p = mv"],
+    steps:"قانون الزخم من الملخص: p = m × v."
+  },
+  {
+    id:"q4", topic:"momentum_impulse", topicName:"الدفع والزخم", type:"mcq",
+    prompt:"اختر المعادلة الصحيحة لإيجاد الكتلة (m) بدلالة الزخم (p) والسرعة (v):",
+    options: shuffle(["m = p ÷ v", ...pickEqDistractors("m = p ÷ v")]),
+    answer:"m = p ÷ v",
+    accepted:["m = p ÷ v", "m=p÷v", "m = p/v"],
+    steps:"من قانون الزخم p = m × v ينتج أن: m = p ÷ v."
+  },
+  {
+    id:"q5", topic:"momentum_impulse", topicName:"الدفع والزخم", type:"mcq",
+    prompt:"ضع المصطلح المناسب للتعريف التالي: «تساوي الدفع على جسم ما مع التغير في زخمه (الزخم النهائي مطروحًا منه الزخم الابتدائي)».",
+    options: shuffle(["نظرية الدفع - الزخم", ...pickTermDistractors("نظرية الدفع - الزخم")]),
+    answer:"نظرية الدفع - الزخم",
+    accepted:["نظرية الدفع - الزخم", "نظرية الدفع الزخم"],
+    steps:"تنص نظرية الدفع - الزخم على أن الدفع يساوي التغير في زخم الجسم: F × Δt = p_f − p_i."
+  },
+  {
+    id:"q6", topic:"momentum_impulse", topicName:"الدفع والزخم", type:"mcq",
+    prompt:"اختر المعادلة الصحيحة لنظرية الدفع - الزخم من المعادلات التالية:",
+    options: shuffle(["F × Δt = p_f − p_i", ...pickEqDistractors("F × Δt = p_f − p_i")]),
+    answer:"F × Δt = p_f − p_i",
+    accepted:["F × Δt = p_f − p_i", "F×Δt=p_f-p_i", "FΔt = pf - pi"],
+    steps:"معادلة نظرية الدفع - الزخم: F × Δt = p_f − p_i."
+  },
+  {
+    id:"q7", topic:"momentum_impulse", topicName:"الدفع والزخم", type:"mcq",
+    prompt:"ضع المصطلح المناسب للتعريف التالي: «وسيلة أمان تقلل القوة عن طريق زيادة زمن تأثيرها، وتوزع تأثير القوة على مساحة أكبر من جسم الشخص لتقليل احتمال الإصابات».",
+    options: shuffle(["الوسادة الهوائية", ...pickTermDistractors("الوسادة الهوائية")]),
+    answer:"الوسادة الهوائية",
+    accepted:["الوسادة الهوائية"],
+    steps:"الوسادة الهوائية تزيد زمن تأثير القوة وتوزعها على مساحة أكبر مما يقلل القوة المؤثرة واحتمال الإصابات."
+  },
+  {
+    id:"q8", topic:"momentum_impulse", topicName:"الدفع والزخم", type:"mcq",
+    prompt:"لماذا يُعدّ الزخم كمية متجهة وفق ملخص الدفع والزخم؟",
+    options: shuffle([
+      "لأن السرعة كمية متجهة، فيكون الزخم كمية متجهة أيضًا",
+      "لأن الكتلة كمية متجهة دائمًا",
+      "لأن الزمن كمية متجهة",
+      "لأن وحدة قياسه الجول"
+    ]),
+    answer:"لأن السرعة كمية متجهة، فيكون الزخم كمية متجهة أيضًا",
+    accepted:["لأن السرعة كمية متجهة، فيكون الزخم كمية متجهة أيضًا"],
+    steps:"السرعة كمية متجهة، وعليه فإن الزخم (p = m × v) كمية متجهة أيضًا."
+  },
+  {
+    id:"q9", topic:"momentum_impulse", topicName:"الدفع والزخم", type:"mcq",
+    prompt:"ضرب لاعب كرة كتلتها 0.145 kg ضربة سريعة بسرعة 38 m/s؛ ما مقدار زخمها؟",
+    options: shuffle(["5.51 kg·m/s", "262.07 kg·m/s", "0.0038 kg·m/s", "19.0 kg·m/s"]),
+    answer:"5.51 kg·m/s",
+    accepted:["5.51", "5.51 kg·m/s"],
+    steps:"القانون: p = m × v\nالتعويض: p = 0.145 × 38\nالناتج: p = 5.51 kg·m/s"
+  },
+  {
+    id:"q10", topic:"momentum_impulse", topicName:"الدفع والزخم", type:"mcq",
+    prompt:"كرة بيسبول ارتدت بعد اصطدامها بالمضرب بقوة 88 N خلال 0.002 s؛ ما مقدار الدفع؟",
+    options: shuffle(["0.176 N·s", "44000 N·s", "88.002 N·s", "0.022 N·s"]),
+    answer:"0.176 N·s",
+    accepted:["0.176", "0.176 N·s"],
+    steps:"القانون: الدفع = F × Δt\nالتعويض: 88 × 0.002\nالناتج: 0.176 N·s"
+  },
+  {
+    id:"q11", topic:"momentum_impulse", topicName:"الدفع والزخم", type:"mcq",
+    prompt:"تتحرك سيارة كتلتها 725 kg بسرعة 115 km/h باتجاه الشرق؛ ما مقدار زخمها بوحدة kg·m/s؟",
+    options: shuffle(["23156.5 kg·m/s", "83375 kg·m/s", "23.16 kg·m/s", "414.28 kg·m/s"]),
+    answer:"23156.5 kg·m/s",
+    accepted:["23156.5", "23156.5 kg·m/s"],
+    steps:"تحويل السرعة: v = 115 ÷ 3.6 = 31.94 m/s\nالقانون: p = m × v\nالتعويض: p = 725 × 31.94 = 23156.5 kg·m/s شرقًا"
+  },
+  {
+    id:"q12", topic:"momentum_impulse", topicName:"الدفع والزخم", type:"mcq",
+    prompt:"إذا امتلكت سيارة زخمًا مقداره 23159.72 kg·m/s شرقًا وكانت كتلتها 2275 kg، فما سرعتها؟",
+    options: shuffle(["10.18 m/s شرقًا", "52688363 m/s شرقًا", "0.098 m/s شرقًا", "20.36 m/s شرقًا"]),
+    answer:"10.18 m/s شرقًا",
+    accepted:["10.18", "10.18 m/s شرقًا", "10.18 m/s"],
+    steps:"القانون: v = p ÷ m\nالتعويض: v = 23159.72 ÷ 2275\nالناتج: v = 10.18 m/s شرقًا"
+  },
+  {
+    id:"q13", topic:"momentum_impulse", topicName:"الدفع والزخم", type:"mcq",
+    prompt:"ضُربت كرة جولف كتلتها 0.058 kg بقوة 272 N بمضرب فأصبحت سرعتها المتجهة 72 m/s؛ ما زمن تلامس الكرة بالمضرب؟",
+    options: shuffle(["0.01535 s", "65.1 s", "4.176 s", "0.1535 s"]),
+    answer:"0.01535 s",
+    accepted:["0.01535", "0.01535 s"],
+    steps:"القانون: F × Δt = m × v  =>  Δt = (m × v) ÷ F\nالتعويض: Δt = (0.058 × 72) ÷ 272\nالناتج: Δt = 0.01535 s"
+  },
+  {
+    id:"q14", topic:"momentum_impulse", topicName:"الدفع والزخم", type:"write",
+    prompt:"اكتب معادلة الزخم الخطي (p) بدلالة الكتلة (m) والسرعة المتجهة (v) كما وردت في ملخص الدفع والزخم.",
+    options:[],
+    answer:"p = m × v",
+    accepted:["p = m × v", "p=m×v", "p = mv", "p=mv"],
+    steps:"المعادلة من الملخص: p = m × v"
+  },
+  {
+    id:"q15", topic:"momentum_impulse", topicName:"الدفع والزخم", type:"write",
+    prompt:"اكتب معادلة نظرية الدفع - الزخم التي تربط الدفع (F × Δt) بالزخم النهائي (p_f) والزخم الابتدائي (p_i).",
+    options:[],
+    answer:"F × Δt = p_f − p_i",
+    accepted:["F × Δt = p_f − p_i", "F×Δt=p_f-p_i", "F × Δt = p_f - p_i", "FΔt = pf - pi"],
+    steps:"المعادلة من الملخص: F × Δt = p_f − p_i"
+  },
+  {
+    id:"q16", topic:"momentum_impulse", topicName:"الدفع والزخم", type:"write",
+    prompt:"ضع المصطلح المناسب للتعريف: «حاصل ضرب متوسط القوة المؤثرة في جسم في زمن تأثير القوة، ويُقاس بوحدة N·s».",
+    options:[],
+    answer:"الدفع",
+    accepted:["الدفع"],
+    steps:"المصطلح الصحيح هو: الدفع."
+  },
+  {
+    id:"q17", topic:"momentum_impulse", topicName:"الدفع والزخم", type:"write",
+    prompt:"احسب زخم كرة كتلتها 0.145 kg تتحرك بسرعة 38 m/s (اكتب الناتج مع الوحدة).",
+    options:[],
+    answer:"5.51 kg·m/s",
+    accepted:["5.51", "5.51 kg·m/s", "5.51 kg.m/s"],
+    steps:"p = 0.145 × 38 = 5.51 kg·m/s"
+  },
+  {
+    id:"q18", topic:"momentum_impulse", topicName:"الدفع والزخم", type:"write",
+    prompt:"احسب زمن تلامس كرة جولف كتلتها 0.058 kg إذا أثرت فيها قوة 272 N فأصبحت سرعتها 72 m/s (اكتب الناتج بالثواني).",
+    options:[],
+    answer:"0.01535 s",
+    accepted:["0.01535", "0.01535 s"],
+    steps:"Δt = (0.058 × 72) ÷ 272 = 0.01535 s"
+  },
+  {
+    id:"q19", topic:"collision_recoil", topicName:"التصادم والارتداد", type:"mcq",
+    prompt:"ضع المصطلح المناسب للتعريف التالي: «النظام الذي لا يكتسب كتلة ولا يفقدها».",
+    options: shuffle(["النظام المغلق", ...pickTermDistractors("النظام المغلق")]),
+    answer:"النظام المغلق",
+    accepted:["النظام المغلق"],
+    steps:"حسب ملخص الدفع والزخم: النظام المغلق هو النظام الذي لا يكتسب كتلة ولا يفقدها."
+  },
+  {
+    id:"q20", topic:"collision_recoil", topicName:"التصادم والارتداد", type:"mcq",
+    prompt:"ضع المصطلح المناسب للتعريف التالي: «النظام عندما تكون محصلة القوى الخارجية عليه تساوي صفرًا».",
+    options: shuffle(["النظام المعزول", ...pickTermDistractors("النظام المعزول")]),
+    answer:"النظام المعزول",
+    accepted:["النظام المعزول"],
+    steps:"النظام المعزول هو النظام الذي تكون محصلة القوى الخارجية عليه تساوي صفرًا."
+  },
+  {
+    id:"q21", topic:"collision_recoil", topicName:"التصادم والارتداد", type:"mcq",
+    prompt:"ضع المصطلح المناسب للتعريف التالي: «المبدأ الذي ينص على أن زخم أي نظام مغلق ومعزول لا يتغير».",
+    options: shuffle(["قانون حفظ الزخم", ...pickTermDistractors("قانون حفظ الزخم")]),
+    answer:"قانون حفظ الزخم",
+    accepted:["قانون حفظ الزخم", "حفظ الزخم"],
+    steps:"قانون حفظ الزخم: زخم أي نظام مغلق ومعزول لا يتغير."
+  },
+  {
+    id:"q22", topic:"collision_recoil", topicName:"التصادم والارتداد", type:"mcq",
+    prompt:"اختر المعادلة العامة لحفظ الزخم قبل التصادم وبعد التصادم:",
+    options: shuffle(["p_1 + p_2 = p'_1 + p'_2", ...pickEqDistractors("p_1 + p_2 = p'_1 + p'_2")]),
+    answer:"p_1 + p_2 = p'_1 + p'_2",
+    accepted:["p_1 + p_2 = p'_1 + p'_2", "p1 + p2 = p'1 + p'2"],
+    steps:"بشكل عام في التصادم: مجموع الزخم قبل التصادم يساوي مجموع الزخم بعد التصادم: p_1 + p_2 = p'_1 + p'_2."
+  },
+  {
+    id:"q23", topic:"collision_recoil", topicName:"التصادم والارتداد", type:"mcq",
+    prompt:"اختر معادلة التصادم عند عدم الالتحام من المعادلات التالية:",
+    options: shuffle([
+      "m_1 × v_1 + m_2 × v_2 = m_1 × v'_1 + m_2 × v'_2",
+      ...pickEqDistractors("m_1 × v_1 + m_2 × v_2 = m_1 × v'_1 + m_2 × v'_2")
+    ]),
+    answer:"m_1 × v_1 + m_2 × v_2 = m_1 × v'_1 + m_2 × v'_2",
+    accepted:["m_1 × v_1 + m_2 × v_2 = m_1 × v'_1 + m_2 × v'_2"],
+    steps:"عند عدم الالتحام: m_1 × v_1 + m_2 × v_2 = m_1 × v'_1 + m_2 × v'_2."
+  },
+  {
+    id:"q24", topic:"collision_recoil", topicName:"التصادم والارتداد", type:"mcq",
+    prompt:"اختر معادلة التصادم عند الالتحام من المعادلات التالية:",
+    options: shuffle([
+      "m_1 × v_1 + m_2 × v_2 = (m_1 + m_2) × v'_1,2",
+      ...pickEqDistractors("m_1 × v_1 + m_2 × v_2 = (m_1 + m_2) × v'_1,2")
+    ]),
+    answer:"m_1 × v_1 + m_2 × v_2 = (m_1 + m_2) × v'_1,2",
+    accepted:["m_1 × v_1 + m_2 × v_2 = (m_1 + m_2) × v'_1,2"],
+    steps:"عند الالتحام: m_1 × v_1 + m_2 × v_2 = (m_1 + m_2) × v'_1,2."
+  },
+  {
+    id:"q25", topic:"collision_recoil", topicName:"التصادم والارتداد", type:"mcq",
+    prompt:"اختر المعادلة الدالة على تساوي زخمي الجسمين في المقدار وتعاكسهما في الاتجاه في حالة الارتداد:",
+    options: shuffle(["m_1 × v_1 = −m_2 × v_2", ...pickEqDistractors("m_1 × v_1 = −m_2 × v_2")]),
+    answer:"m_1 × v_1 = −m_2 × v_2",
+    accepted:["m_1 × v_1 = −m_2 × v_2", "m_1 × v_1 = -m_2 × v_2"],
+    steps:"في الارتداد: زخم النظام قبل الدفع وبعده يساوي صفرًا، وعليه فإن m_1 × v_1 = −m_2 × v_2."
+  },
+  {
+    id:"q26", topic:"collision_recoil", topicName:"التصادم والارتداد", type:"mcq",
+    prompt:"تحركت سيارة كتلتها 1875 kg بسرعة 23 m/s فاصطدمت بمؤخرة سيارة كتلتها 1525 kg تسير بسرعة 17 m/s في الاتجاه نفسه فالتحمتا؛ ما سرعة السيارتين بعد الاصطدام؟",
+    options: shuffle(["20.31 m/s", "20.0 m/s", "19.5 m/s", "21.4 m/s"]),
+    answer:"20.31 m/s",
+    accepted:["20.31", "20.31 m/s"],
+    steps:"v_f = (1875 × 23 + 1525 × 17) ÷ (1875 + 1525)\n= (43125 + 25925) ÷ 3400 = 69050 ÷ 3400 = 20.31 m/s"
+  },
+  {
+    id:"q27", topic:"collision_recoil", topicName:"التصادم والارتداد", type:"mcq",
+    prompt:"يتحرك قرص هوكي كتلته 0.105 kg بسرعة 24 m/s فيمسك به حارس مرمى كتلته 75 kg في حالة سكون؛ ما سرعة انزلاق الحارس على الجليد؟",
+    options: shuffle(["0.03355 m/s", "0.3355 m/s", "2.52 m/s", "0.015 m/s"]),
+    answer:"0.03355 m/s",
+    accepted:["0.03355", "0.03355 m/s"],
+    steps:"v_f = (0.105 × 24 + 75 × 0) ÷ (0.105 + 75)\n= 2.52 ÷ 75.105 = 0.03355 m/s"
+  },
+  {
+    id:"q28", topic:"collision_recoil", topicName:"التصادم والارتداد", type:"mcq",
+    prompt:"أطلق رائد فضاء في حالة السكون غازًا من مسدس دفع ينفث 0.035 kg من الغاز بسرعة 875 m/s، وكتلة الرائد والمسدس 84 kg؛ ما مقدار سرعة الرائد واتجاهه؟",
+    options: shuffle([
+      "0.365 m/s عكس اتجاه الغاز",
+      "0.365 m/s في اتجاه الغاز",
+      "3.65 m/s عكس اتجاه الغاز",
+      "30.625 m/s عكس اتجاه الغاز"
+    ]),
+    answer:"0.365 m/s عكس اتجاه الغاز",
+    accepted:["0.365", "0.365 m/s عكس اتجاه الغاز", "0.365 m/s"],
+    steps:"v_2 = (0.035 × 875) ÷ 84 = 0.365 m/s، والاتجاه عكس اتجاه الغاز."
+  },
+  {
+    id:"q29", topic:"collision_recoil", topicName:"التصادم والارتداد", type:"mcq",
+    prompt:"أُطلق نموذج صاروخ كتلته 4 kg فنفث 50 g من الوقود المحترق من العادم بسرعة 625 m/s؛ ما سرعته المتجهة بعد الاحتراق؟",
+    options: shuffle([
+      "7.8125 m/s عكس اتجاه العادم",
+      "78.125 m/s عكس اتجاه العادم",
+      "7.8125 m/s في اتجاه العادم",
+      "31.25 m/s عكس اتجاه العادم"
+    ]),
+    answer:"7.8125 m/s عكس اتجاه العادم",
+    accepted:["7.8125", "7.8125 m/s عكس اتجاه العادم", "7.8125 m/s"],
+    steps:"تحويل الكتلة: 50 ÷ 1000 = 0.05 kg\nالقانون: v_1 = (0.05 × 625) ÷ 4 = 7.8125 m/s عكس اتجاه العادم."
+  },
+  {
+    id:"q30", topic:"collision_recoil", topicName:"التصادم والارتداد", type:"write",
+    prompt:"اكتب معادلة التصادم عند الالتحام كما وردت في ملخص الدفع والزخم.",
+    options:[],
+    answer:"m_1 × v_1 + m_2 × v_2 = (m_1 + m_2) × v'_1,2",
+    accepted:["m_1 × v_1 + m_2 × v_2 = (m_1 + m_2) × v'_1,2", "m1v1 + m2v2 = (m1 + m2)v'"],
+    steps:"المعادلة من الملخص: m_1 × v_1 + m_2 × v_2 = (m_1 + m_2) × v'_1,2"
+  },
+  {
+    id:"q31", topic:"collision_recoil", topicName:"التصادم والارتداد", type:"write",
+    prompt:"ضع المصطلح المناسب للتعريف: «النظام الذي لا يكتسب كتلة ولا يفقدها».",
+    options:[],
+    answer:"النظام المغلق",
+    accepted:["النظام المغلق"],
+    steps:"المصطلح الصحيح هو: النظام المغلق."
+  },
+  {
+    id:"q32", topic:"collision_recoil", topicName:"التصادم والارتداد", type:"write",
+    prompt:"احسب سرعة التحام سيارتين كتلتاهما 1875 kg و 1525 kg وسرعتاهما 23 m/s و 17 m/s في الاتجاه نفسه (اكتب الناتج بوحدة m/s).",
+    options:[],
+    answer:"20.31 m/s",
+    accepted:["20.31", "20.31 m/s"],
+    steps:"v_f = (1875 × 23 + 1525 × 17) ÷ (1875 + 1525) = 20.31 m/s"
+  },
+  {
+    id:"q33", topic:"work_energy_power", topicName:"الشغل والطاقة والقدرة", type:"mcq",
+    prompt:"ضع المصطلح المناسب للتعريف التالي: «يصف التغير الذي طرأ على النظام نتيجة تأثير الوسط الخارجي (المحيط)».",
+    options: shuffle(["الشغل", ...pickTermDistractors("الشغل")]),
+    answer:"الشغل",
+    accepted:["الشغل"],
+    steps:"حسب ملخص الشغل والطاقة والآلات: الشغل يصف التغير الذي طرأ على النظام نتيجة تأثير الوسط الخارجي."
+  },
+  {
+    id:"q34", topic:"work_energy_power", topicName:"الشغل والطاقة والقدرة", type:"mcq",
+    prompt:"اختر معادلة الشغل عندما تؤثر قوة ثابتة (F) في الاتجاه نفسه لحركة الجسم بإزاحة (d):",
+    options: shuffle(["W = F × d", ...pickEqDistractors("W = F × d")]),
+    answer:"W = F × d",
+    accepted:["W = F × d", "W=F×d", "W = Fd"],
+    steps:"إذا كانت F قوة ثابتة تؤثر في الاتجاه نفسه لحركة الجسم: W = F × d."
+  },
+  {
+    id:"q35", topic:"work_energy_power", topicName:"الشغل والطاقة والقدرة", type:"mcq",
+    prompt:"اختر معادلة الشغل في حالة وجود زاوية (θ) بين القوة والإزاحة:",
+    options: shuffle(["W = F × d × cos θ", ...pickEqDistractors("W = F × d × cos θ")]),
+    answer:"W = F × d × cos θ",
+    accepted:["W = F × d × cos θ", "W=F×d×cos θ"],
+    steps:"في حالة وجود زاوية بين القوة والإزاحة: W = F × d × cos θ."
+  },
+  {
+    id:"q36", topic:"work_energy_power", topicName:"الشغل والطاقة والقدرة", type:"mcq",
+    prompt:"اختر معادلة الطاقة الحركية (KE) من المعادلات التالية:",
+    options: shuffle(["KE = 1/2 × m × v²", ...pickEqDistractors("KE = 1/2 × m × v²")]),
+    answer:"KE = 1/2 × m × v²",
+    accepted:["KE = 1/2 × m × v²", "KE=1/2×m×v²"],
+    steps:"الطاقة الحركية لجسم ما تساوي نصف كتلته مضروبًا في مربع سرعته: KE = 1/2 × m × v²."
+  },
+  {
+    id:"q37", topic:"work_energy_power", topicName:"الشغل والطاقة والقدرة", type:"mcq",
+    prompt:"اختر معادلة نظرية الشغل - الطاقة التي تساوي التغير في الطاقة الحركية:",
+    options: shuffle([
+      "W = ΔKE = 1/2 × m × v_f² − 1/2 × m × v_i²",
+      ...pickEqDistractors("W = ΔKE = 1/2 × m × v_f² − 1/2 × m × v_i²")
+    ]),
+    answer:"W = ΔKE = 1/2 × m × v_f² − 1/2 × m × v_i²",
+    accepted:["W = ΔKE = 1/2 × m × v_f² − 1/2 × m × v_i²", "W = ΔKE"],
+    steps:"نظرية الشغل - الطاقة: الشغل يساوي التغير في الطاقة الحركية: W = ΔKE = 1/2 × m × v_f² − 1/2 × m × v_i²."
+  },
+  {
+    id:"q38", topic:"work_energy_power", topicName:"الشغل والطاقة والقدرة", type:"mcq",
+    prompt:"اختر معادلة القدرة (P) بدلالة الشغل المبذول (W) والزمن (t):",
+    options: shuffle(["P = W ÷ t", ...pickEqDistractors("P = W ÷ t")]),
+    answer:"P = W ÷ t",
+    accepted:["P = W ÷ t", "P=W÷t", "P = W/t"],
+    steps:"القدرة هي الشغل المبذول مقسومًا على الزمن اللازم لبذل الشغل: P = W ÷ t، وتُقاس بالواط (W)."
+  },
+  {
+    id:"q39", topic:"work_energy_power", topicName:"الشغل والطاقة والقدرة", type:"mcq",
+    prompt:"ضع المصطلح المناسب للتعريف التالي: «المعدل الزمني لبذل الشغل، ويُقاس بوحدة الواط (W)».",
+    options: shuffle(["القدرة", ...pickTermDistractors("القدرة")]),
+    answer:"القدرة",
+    accepted:["القدرة"],
+    steps:"القدرة هي المعدل الزمني لبذل الشغل، وتُقاس بالواط (W)، و1 kW = 1000 W."
+  },
+  {
+    id:"q40", topic:"work_energy_power", topicName:"الشغل والطاقة والقدرة", type:"mcq",
+    prompt:"إذا بذل المحيط الخارجي شغلًا على النظام، فماذا يحدث للشغل (W) وطاقة النظام؟",
+    options: shuffle([
+      "يكون الشغل W موجبًا وتزداد طاقة النظام",
+      "يكون الشغل W سالبًا وتقل طاقة النظام",
+      "يكون الشغل W صفرًا دائمًا",
+      "تبقى طاقة النظام ثابتة دون تغير"
+    ]),
+    answer:"يكون الشغل W موجبًا وتزداد طاقة النظام",
+    accepted:["يكون الشغل W موجبًا وتزداد طاقة النظام"],
+    steps:"إذا بذل المحيط الخارجي شغلًا على النظام فإن W يكون موجبًا وتزداد طاقة النظام."
+  },
+  {
+    id:"q41", topic:"work_energy_power", topicName:"الشغل والطاقة والقدرة", type:"mcq",
+    prompt:"يدفع رجل صندوقًا بقوة 30 N ويكسبه إزاحة 1.5 m في اتجاه القوة؛ ما مقدار الشغل المبذول؟",
+    options: shuffle(["45 J", "20 J", "31.5 J", "450 J"]),
+    answer:"45 J",
+    accepted:["45", "45 J"],
+    steps:"القانون: W = F × d\nالتعويض: W = 30 × 1.5\nالناتج: W = 45 J"
+  },
+  {
+    id:"q42", topic:"work_energy_power", topicName:"الشغل والطاقة والقدرة", type:"mcq",
+    prompt:"إذا كانت القوة 30 N بزاوية 30° والإزاحة 1.5 m، فما مقدار الشغل المبذول؟",
+    options: shuffle(["38.97 J (حوالي 39 J)", "45 J", "22.5 J", "77.94 J"]),
+    answer:"38.97 J (حوالي 39 J)",
+    accepted:["38.97", "39", "38.97 J", "39 J"],
+    steps:"القانون: W = F × d × cos θ\nالتعويض: W = 30 × 1.5 × cos 30° = 45 × 0.866 = 38.97 J ≈ 39 J"
+  },
+  {
+    id:"q43", topic:"work_energy_power", topicName:"الشغل والطاقة والقدرة", type:"mcq",
+    prompt:"يؤثر طالبان معًا بقوة 825 N لدفع سيارة مسافة 35 m؛ ما مقدار الشغل؟",
+    options: shuffle(["28875 J", "23.57 J", "860 J", "57750 J"]),
+    answer:"28875 J",
+    accepted:["28875", "28875 J"],
+    steps:"القانون: W = F × d = 825 × 35 = 28875 J = 28.875 × 10³ J"
+  },
+  {
+    id:"q44", topic:"work_energy_power", topicName:"الشغل والطاقة والقدرة", type:"mcq",
+    prompt:"إذا ضاعفت القوة المؤثرة في مسألة دفع السيارة (825 N إلى 1650 N) لمسافة 35 m، فما مقدار الشغل الجديد؟",
+    options: shuffle(["57750 J", "28875 J", "14437.5 J", "1685 J"]),
+    answer:"57750 J",
+    accepted:["57750", "57750 J"],
+    steps:"القوة الجديدة = 2 × 825 = 1650 N\nالشغل الجديد = 1650 × 35 = 57750 J (ضعف الشغل السابق)."
+  },
+  {
+    id:"q45", topic:"work_energy_power", topicName:"الشغل والطاقة والقدرة", type:"mcq",
+    prompt:"أثّر لاعب بقوة 4.5 N في قرص هوكي فحرّكه مسافة 0.15 m في اتجاه القوة؛ ما مقدار الشغل والتغير في الطاقة الحركية (ΔKE)؟",
+    options: shuffle(["0.675 J", "30 J", "4.65 J", "1.35 J"]),
+    answer:"0.675 J",
+    accepted:["0.675", "0.675 J"],
+    steps:"W = F × d = 4.5 × 0.15 = 0.675 J\nوبحسب نظرية الشغل - الطاقة: ΔKE = W = 0.675 J."
+  },
+  {
+    id:"q46", topic:"work_energy_power", topicName:"الشغل والطاقة والقدرة", type:"mcq",
+    prompt:"يرفع محرك كهربائي مصعدًا مسافة 9 m خلال 15 s بقوة رأسية مقدارها 1.2 × 10⁴ N؛ ما قدرة المحرك بالواط والكيلوواط؟",
+    options: shuffle(["7200 W أو 7.2 kW", "1800 W أو 1.8 kW", "108000 W أو 108 kW", "720 W أو 0.72 kW"]),
+    answer:"7200 W أو 7.2 kW",
+    accepted:["7200", "7.2", "7200 W", "7.2 kW"],
+    steps:"P = (F × d) ÷ t = (1.2 × 10⁴ × 9) ÷ 15 = 108000 ÷ 15 = 7200 W = 7.2 kW."
+  },
+  {
+    id:"q47", topic:"work_energy_power", topicName:"الشغل والطاقة والقدرة", type:"mcq",
+    prompt:"صندوق وزنه 575 N رُفع رأسيًا لأعلى مسافة 20 m خلال 10 s؛ ما القدرة بالواط والكيلوواط؟",
+    options: shuffle(["1150 W أو 1.15 kW", "11500 W أو 11.5 kW", "287.5 W أو 0.2875 kW", "5750 W أو 5.75 kW"]),
+    answer:"1150 W أو 1.15 kW",
+    accepted:["1150", "1.15", "1150 W", "1.15 kW"],
+    steps:"P = (F × d) ÷ t = (575 × 20) ÷ 10 = 1150 W = 1.15 kW."
+  },
+  {
+    id:"q48", topic:"work_energy_power", topicName:"الشغل والطاقة والقدرة", type:"mcq",
+    prompt:"يتسلق رجل جبلًا حاملاً حقيبة كتلتها 7.5 kg (g = 9.8 m/s²) إلى ارتفاع 8.2 m؛ ما الشغل المبذول على الحقيبة فقط؟",
+    options: shuffle(["602.7 J", "73.5 J", "5891.7 J", "61.5 J"]),
+    answer:"602.7 J",
+    accepted:["602.7", "602.7 J"],
+    steps:"F = m × g = 7.5 × 9.8 = 73.5 N\nW = F × d = 73.5 × 8.2 = 602.7 J."
+  },
+  {
+    id:"q49", topic:"work_energy_power", topicName:"الشغل والطاقة والقدرة", type:"mcq",
+    prompt:"في المسألة السابقة نفسها، إذا كان وزن الرجل 645 N والحقيبة 73.5 N وارتفع 8.2 m، فما الشغل الكلي لرفع نفسه والحقيبة؟",
+    options: shuffle(["5891.7 J", "602.7 J", "5289.0 J", "718.5 J"]),
+    answer:"5891.7 J",
+    accepted:["5891.7", "5891.7 J"],
+    steps:"W = (645 + 73.5) × 8.2 = 718.5 × 8.2 = 5891.7 J (والتغير في الطاقة ΔKE = 5891.7 J)."
+  },
+  {
+    id:"q50", topic:"work_energy_power", topicName:"الشغل والطاقة والقدرة", type:"write",
+    prompt:"اكتب معادلة الشغل المبذول بقوة ثابتة (F) في اتجاه الإزاحة (d).",
+    options:[],
+    answer:"W = F × d",
+    accepted:["W = F × d", "W=F×d", "W = Fd"],
+    steps:"المعادلة من الملخص: W = F × d"
+  },
+  {
+    id:"q51", topic:"work_energy_power", topicName:"الشغل والطاقة والقدرة", type:"write",
+    prompt:"اكتب معادلة القدرة (P) بدلالة الشغل (W) والزمن (t).",
+    options:[],
+    answer:"P = W ÷ t",
+    accepted:["P = W ÷ t", "P=W÷t", "P = W/t"],
+    steps:"المعادلة من الملخص: P = W ÷ t"
+  },
+  {
+    id:"q52", topic:"work_energy_power", topicName:"الشغل والطاقة والقدرة", type:"write",
+    prompt:"احسب الشغل المبذول عند دفع صندوق بقوة 30 N مسافة 1.5 m في اتجاه القوة (اكتب الناتج بالجول).",
+    options:[],
+    answer:"45 J",
+    accepted:["45", "45 J"],
+    steps:"W = 30 × 1.5 = 45 J"
+  },
+  {
+    id:"q53", topic:"machines_efficiency", topicName:"الآلات والكفاءة", type:"mcq",
+    prompt:"ضع المصطلح المناسب للتعريف التالي: «نسبة المقاومة (F_r) إلى القوة المسلطة (F_e)».",
+    options: shuffle(["الفائدة الميكانيكية (MA)", ...pickTermDistractors("الفائدة الميكانيكية (MA)")]),
+    answer:"الفائدة الميكانيكية (MA)",
+    accepted:["الفائدة الميكانيكية (MA)", "الفائدة الميكانيكية", "MA"],
+    steps:"الفائدة الميكانيكية MA تساوي ناتج قسمة المقاومة على القوة: MA = F_r ÷ F_e."
+  },
+  {
+    id:"q54", topic:"machines_efficiency", topicName:"الآلات والكفاءة", type:"mcq",
+    prompt:"اختر المعادلة الصحيحة للفائدة الميكانيكية (MA) من المعادلات التالية:",
+    options: shuffle(["MA = F_r ÷ F_e", ...pickEqDistractors("MA = F_r ÷ F_e")]),
+    answer:"MA = F_r ÷ F_e",
+    accepted:["MA = F_r ÷ F_e", "MA=F_r÷F_e", "MA = Fr/Fe"],
+    steps:"معادلة الفائدة الميكانيكية: MA = F_r ÷ F_e."
+  },
+  {
+    id:"q55", topic:"machines_efficiency", topicName:"الآلات والكفاءة", type:"mcq",
+    prompt:"ضع المصطلح المناسب للتعريف التالي: «إزاحة القوة (d_e) مقسومة على إزاحة المقاومة (d_r) لآلة مثالية».",
+    options: shuffle(["الفائدة الميكانيكية المثالية (IMA)", ...pickTermDistractors("الفائدة الميكانيكية المثالية (IMA)")]),
+    answer:"الفائدة الميكانيكية المثالية (IMA)",
+    accepted:["الفائدة الميكانيكية المثالية (IMA)", "الفائدة الميكانيكية المثالية", "IMA"],
+    steps:"الفائدة الميكانيكية المثالية IMA تساوي إزاحة القوة مقسومة على إزاحة المقاومة: IMA = d_e ÷ d_r."
+  },
+  {
+    id:"q56", topic:"machines_efficiency", topicName:"الآلات والكفاءة", type:"mcq",
+    prompt:"اختر المعادلة الصحيحة للفائدة الميكانيكية المثالية (IMA) من المعادلات التالية:",
+    options: shuffle(["IMA = d_e ÷ d_r", ...pickEqDistractors("IMA = d_e ÷ d_r")]),
+    answer:"IMA = d_e ÷ d_r",
+    accepted:["IMA = d_e ÷ d_r", "IMA=d_e÷d_r", "IMA = de/dr"],
+    steps:"معادلة الفائدة الميكانيكية المثالية: IMA = d_e ÷ d_r."
+  },
+  {
+    id:"q57", topic:"machines_efficiency", topicName:"الآلات والكفاءة", type:"mcq",
+    prompt:"ضع المصطلح المناسب للتعريف التالي: «الآلة التي تتكون من آلتين بسيطتين أو أكثر ترتبطان معًا، بحيث تصبح المقاومة لإحدى هذه الآلات قوة مسلطة للآلة الأخرى».",
+    options: shuffle(["الآلة المركبة", ...pickTermDistractors("الآلة المركبة")]),
+    answer:"الآلة المركبة",
+    accepted:["الآلة المركبة"],
+    steps:"الآلة المركبة تتكون من آلتين بسيطتين أو أكثر ترتبطان معًا."
+  },
+  {
+    id:"q58", topic:"machines_efficiency", topicName:"الآلات والكفاءة", type:"mcq",
+    prompt:"ما العبارة الصحيحة حول الشغل الناتج (W_o) والشغل المبذول (W_i) في الآلات وفق الملخص؟",
+    options: shuffle([
+      "الشغل الناتج لا يمكن أن يكون أكبر من الشغل المبذول",
+      "الشغل الناتج يكون دائمًا أكبر من الشغل المبذول",
+      "الآلة تزيد الطاقة الكلية للنظام",
+      "الشغل المبذول يساوي صفرًا في الآلة البسيطة"
+    ]),
+    answer:"الشغل الناتج لا يمكن أن يكون أكبر من الشغل المبذول",
+    accepted:["الشغل الناتج لا يمكن أن يكون أكبر من الشغل المبذول"],
+    steps:"الشغل الناتج لا يمكن أن يكون أكبر من الشغل المبذول، والآلة لا تستطيع زيادة الطاقة بل تزيد القوة."
+  },
+  {
+    id:"q59", topic:"machines_efficiency", topicName:"الآلات والكفاءة", type:"mcq",
+    prompt:"ما الأجزاء الرئيسية الأربعة لنظام الرافعات في آلة المشي البشرية وفق الملخص؟",
+    options: shuffle([
+      "قضيب صلب (العظام)، مصدر قوة (انقباض العضلات)، نقطة ارتكاز (المفاصل)، ومقاومة (وزن الجسم/الشيء)",
+      "نابض، بكرة، محور، ومحرك كهربائي",
+      "مكبس، أسطوانة، صمام، ووقود",
+      "رافعة، وتر، عجلة، ومغناطيس"
+    ]),
+    answer:"قضيب صلب (العظام)، مصدر قوة (انقباض العضلات)، نقطة ارتكاز (المفاصل)، ومقاومة (وزن الجسم/الشيء)",
+    accepted:["قضيب صلب (العظام)، مصدر قوة (انقباض العضلات)، نقطة ارتكاز (المفاصل)، ومقاومة (وزن الجسم/الشيء)"],
+    steps:"أجزاء نظام الرافعة في جسم الإنسان: 1) قضيب صلب (العظام) 2) مصدر قوة (انقباض العضلات) 3) نقطة ارتكاز (المفاصل المتحركة) 4) مقاومة (وزن جزء الجسم أو الشيء)."
+  },
+  {
+    id:"q60", topic:"machines_efficiency", topicName:"الآلات والكفاءة", type:"mcq",
+    prompt:"في مسألة الكفاءة الواردة في الأوراق: يبذل شخص شغلًا مقداره 160 J على آلة فتنتج شغلًا مقداره 220 J؛ ما القيمة المحسوبة بالقانون الوارد في الورقة (W_o ÷ W_i × 100)؟",
+    options: shuffle(["137.5%", "72.7%", "60%", "382%"]),
+    answer:"137.5%",
+    accepted:["137.5", "137.5%"],
+    steps:"حسب الورقة: e = (W_o ÷ W_i) × 100 = (220 ÷ 160) × 100 = 1.375 × 100 = 137.5%."
+  },
+  {
+    id:"q61", topic:"machines_efficiency", topicName:"الآلات والكفاءة", type:"write",
+    prompt:"اكتب معادلة الفائدة الميكانيكية (MA) بدلالة المقاومة (F_r) والقوة المسلطة (F_e).",
+    options:[],
+    answer:"MA = F_r ÷ F_e",
+    accepted:["MA = F_r ÷ F_e", "MA=F_r÷F_e", "MA = Fr/Fe"],
+    steps:"المعادلة من الملخص: MA = F_r ÷ F_e"
+  },
+  {
+    id:"q62", topic:"machines_efficiency", topicName:"الآلات والكفاءة", type:"write",
+    prompt:"اكتب معادلة الفائدة الميكانيكية المثالية (IMA) بدلالة إزاحة القوة (d_e) وإزاحة المقاومة (d_r).",
+    options:[],
+    answer:"IMA = d_e ÷ d_r",
+    accepted:["IMA = d_e ÷ d_r", "IMA=d_e÷d_r", "IMA = de/dr"],
+    steps:"المعادلة من الملخص: IMA = d_e ÷ d_r"
+  },
+  {
+    id:"q63", topic:"machines_efficiency", topicName:"الآلات والكفاءة", type:"write",
+    prompt:"ضع المصطلح المناسب للتعريف: «الآلة التي تتكون من آلتين بسيطتين أو أكثر ترتبطان معًا».",
+    options:[],
+    answer:"الآلة المركبة",
+    accepted:["الآلة المركبة"],
+    steps:"المصطلح الصحيح هو: الآلة المركبة."
+  }
+];
+
+const SYMBOLS = ["=", "×", "÷", "+", "−", "Δ", "θ", "cos", "v", "p", "W", "KE", "MA", "IMA", "e"];
+
+let solvedIds = new Set(JSON.parse(localStorage.getItem("physicsSolvedIds_v1") || "[]"));
+let answerMode = "instant";
+let currentQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let currentSelectedOption = null;
+let currentAnswered = false;
+let sessionRecords = [];
+let previousView = "setupView";
+
+function init(){
+  document.getElementById("totalQuestionsStat").textContent = QUESTION_BANK.length + " سؤالاً";
+  updateBankStats();
+  renderSymbolsBar();
+  renderEquationsRef();
+}
+
+function updateBankStats(){
+  document.getElementById("solvedBankStat").textContent = solvedIds.size + " / " + QUESTION_BANK.length;
+  document.getElementById("bankCounterHeader").textContent = "بنك الأسئلة: " + QUESTION_BANK.length + " سؤالاً من ملفاتك";
+}
+
+function resetSolvedProgress(){
+  solvedIds.clear();
+  localStorage.removeItem("physicsSolvedIds_v1");
+  updateBankStats();
+  alert("تم تصفير سجل الأسئلة المكتملة.");
+}
+
+function setAnswerMode(mode){
+  answerMode = mode;
+  document.getElementById("modeInstant").classList.toggle("active", mode === "instant");
+  document.getElementById("modeEnd").classList.toggle("active", mode === "end");
+}
+
+function showView(id){
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+
+function openRefView(){
+  const active = document.querySelector(".view.active");
+  if(active && active.id !== "refView") previousView = active.id;
+  showView("refView");
+}
+
+function backFromRef(){
+  showView(previousView || "setupView");
+}
+
+function backToSetup(){
+  updateBankStats();
+  showView("setupView");
+}
+
+function renderSymbolsBar(){
+  const bar = document.getElementById("symbolsBar");
+  bar.innerHTML = "";
+  SYMBOLS.forEach(sym => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sym-btn";
+    btn.textContent = sym;
+    btn.onclick = () => {
+      const inp = document.getElementById("writeInput");
+      const start = inp.selectionStart ?? inp.value.length;
+      const end = inp.selectionEnd ?? inp.value.length;
+      const insertion = (start > 0 && inp.value[start-1] !== " " ? " " : "") + sym + " ";
+      inp.value = inp.value.slice(0, start) + insertion + inp.value.slice(end);
+      inp.focus();
+    };
+    bar.appendChild(btn);
+  });
+}
+
+function renderEquationsRef(){
+  const grid = document.getElementById("equationsRefGrid");
+  grid.innerHTML = "";
+  const labels = [
+    "قانون الزخم الخطي",
+    "إيجاد الكتلة من الزخم والسرعة",
+    "نظرية الدفع - الزخم",
+    "حفظ الزخم العام (قبل = بعد)",
+    "التصادم عند عدم الالتحام",
+    "التصادم عند الالتحام",
+    "تساوي زخمي الجسمين في الارتداد",
+    "معادلة الارتداد بدلالة الكتلة والسرعة",
+    "قانون الشغل (قوة في اتجاه الإزاحة)",
+    "قانون الشغل بزاوية θ",
+    "الطاقة الحركية (KE)",
+    "نظرية الشغل - الطاقة",
+    "قانون القدرة (P)",
+    "الفائدة الميكانيكية (MA)",
+    "الفائدة الميكانيكية المثالية (IMA)"
+  ];
+  EQ_LIST.forEach((eq, idx) => {
+    const card = document.createElement("div");
+    card.className = "ref-card";
+    card.innerHTML = `<b>المعادلة (${idx + 1}) · ${labels[idx]}</b><div dir="ltr" style="text-align:left;font-weight:bold">${eq}</div>`;
+    grid.appendChild(card);
+  });
+}
+
+function buildRoundQuestions(){
+  const topic = document.getElementById("topicSelect").value;
+  const typeMode = document.getElementById("typeSelect").value;
+  const requestedCount = parseInt(document.getElementById("countSelect").value, 10) || 10;
+
+  let pool = QUESTION_BANK.filter(q => topic === "all" || q.topic === topic);
+
+  const unsolved = shuffle(pool.filter(q => !solvedIds.has(q.id)));
+  const alreadySolved = shuffle(pool.filter(q => solvedIds.has(q.id)));
+  const orderedPool = [...unsolved, ...alreadySolved];
+
+  if(typeMode === "all_questions"){
+    return orderedPool;
+  }
+  if(typeMode === "mcq_only"){
+    return orderedPool.filter(q => q.type === "mcq").slice(0, requestedCount);
+  }
+  if(typeMode === "write_only"){
+    return orderedPool.filter(q => q.type === "write").slice(0, Math.min(requestedCount, orderedPool.filter(q => q.type === "write").length));
+  }
+
+  const targetTotal = Math.min(requestedCount, orderedPool.length);
+  const writePool = orderedPool.filter(q => q.type === "write");
+  const mcqPool = orderedPool.filter(q => q.type === "mcq");
+
+  if(targetTotal >= 10 && writePool.length > 0 && mcqPool.length >= 9){
+    const chosenMcq = mcqPool.slice(0, 9);
+    const chosenWrite = writePool[0];
+    return [...chosenMcq, chosenWrite];
+  }
+  return orderedPool.slice(0, targetTotal);
+}
+
+function startQuiz(){
+  currentQuestions = buildRoundQuestions();
+  if(currentQuestions.length === 0){
+    alert("لا توجد أسئلة مطابقة لهذا الاختيار.");
+    return;
+  }
+  currentIndex = 0;
+  score = 0;
+  sessionRecords = [];
+  showView("quizView");
+  renderQuestion();
+}
+
+function renderQuestion(){
+  currentSelectedOption = null;
+  currentAnswered = false;
+
+  const q = currentQuestions[currentIndex];
+  const total = currentQuestions.length;
+
+  document.getElementById("quizCounterText").textContent = `السؤال ${currentIndex + 1} من ${total}`;
+  document.getElementById("progressBar").style.width = ((currentIndex / total) * 100) + "%";
+  document.getElementById("qCategoryBadge").textContent = q.topicName;
+  document.getElementById("qTypeLabel").textContent = q.type === "write" ? "سؤال كتابة مباشر" : "اختيار من متعدد / ضع المصطلح";
+  document.getElementById("qScoreLive").textContent = `الدرجة الحالية: ${score} / ${total}`;
+  document.getElementById("questionText").textContent = q.prompt;
+
+  const fb = document.getElementById("feedbackBox");
+  fb.className = "feedback";
+  fb.style.display = "none";
+
+  document.getElementById("checkBtn").style.display = "inline-block";
+  document.getElementById("checkBtn").disabled = false;
+  document.getElementById("skipBtn").style.display = "inline-block";
+  document.getElementById("nextBtn").style.display = "none";
+
+  const optContainer = document.getElementById("optionsContainer");
+  const writeContainer = document.getElementById("writeContainer");
+
+  if(q.type === "mcq"){
+    optContainer.style.display = "grid";
+    writeContainer.style.display = "none";
+    optContainer.innerHTML = "";
+    const letters = ["أ", "ب", "ج", "د"];
+    const opts = shuffle(q.options);
+    opts.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      btn.dataset.value = opt;
+      btn.innerHTML = `<span><strong>${letters[idx] || (idx+1)})</strong> ${opt}</span>`;
+      btn.onclick = () => selectOption(btn, opt);
+      optContainer.appendChild(btn);
+    });
+  } else {
+    optContainer.style.display = "none";
+    writeContainer.style.display = "block";
+    const inp = document.getElementById("writeInput");
+    inp.value = "";
+    inp.disabled = false;
+    inp.focus();
+  }
+}
+
+function selectOption(btnEl, value){
+  if(currentAnswered) return;
+  document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+  btnEl.classList.add("selected");
+  currentSelectedOption = value;
+}
+
+function normalizeText(str){
+  return (str || "")
+    .replace(/\s+/g, " ")
+    .replace(/[−–—-]/g, "-")
+    .replace(/\*/g, "×")
+    .replace(/\//g, "÷")
+    .trim()
+    .toLowerCase();
+}
+
+function evaluateAnswer(q, userRaw){
+  if(!userRaw) return false;
+  const normUser = normalizeText(userRaw);
+  const normAns = normalizeText(q.answer);
+  if(normUser === normAns) return true;
+  if(Array.isArray(q.accepted)){
+    return q.accepted.some(acc => normalizeText(acc) === normUser);
+  }
+  return false;
+}
+
+function submitCurrentAnswer(){
+  if(currentAnswered) return;
+  const q = currentQuestions[currentIndex];
+  let userAnswer = "";
+
+  if(q.type === "mcq"){
+    if(!currentSelectedOption){
+      alert("اختر إجابة أولًا قبل التحقق.");
+      return;
+    }
+    userAnswer = currentSelectedOption;
+  } else {
+    userAnswer = document.getElementById("writeInput").value.trim();
+    if(!userAnswer){
+      alert("اكتب إجابتك أولًا قبل التحقق.");
+      return;
+    }
+  }
+
+  const isCorrect = evaluateAnswer(q, userAnswer);
+  currentAnswered = true;
+  if(isCorrect) score++;
+  solvedIds.add(q.id);
+  localStorage.setItem("physicsSolvedIds_v1", JSON.stringify([...solvedIds]));
+  updateBankStats();
+
+  sessionRecords.push({
+    question: q.prompt,
+    topicName: q.topicName,
+    userAnswer,
+    correctAnswer: q.answer,
+    steps: q.steps,
+    isCorrect
+  });
+
+  document.getElementById("qScoreLive").textContent = `الدرجة الحالية: ${score} / ${currentQuestions.length}`;
+  document.getElementById("checkBtn").style.display = "none";
+  document.getElementById("skipBtn").style.display = "none";
+  document.getElementById("nextBtn").style.display = "inline-block";
+  document.getElementById("nextBtn").textContent = (currentIndex === currentQuestions.length - 1) ? "عرض النتيجة النهائية ✓" : "السؤال التالي ←";
+
+  if(q.type === "mcq"){
+    document.querySelectorAll(".option-btn").forEach(btn => {
+      btn.disabled = true;
+      if(btn.dataset.value === q.answer) btn.classList.add("correct");
+      if(btn.dataset.value === userAnswer && !isCorrect) btn.classList.add("wrong");
+    });
+  } else {
+    document.getElementById("writeInput").disabled = true;
+  }
+
+  if(answerMode === "instant"){
+    const fb = document.getElementById("feedbackBox");
+    fb.style.display = "block";
+    fb.className = "feedback show " + (isCorrect ? "ok" : "bad");
+    document.getElementById("feedbackTitle").textContent = isCorrect ? "إجابة صحيحة! أحسنت" : "إجابة غير صحيحة";
+    document.getElementById("feedbackAnswer").innerHTML = `<b>الإجابة المعتمدة من الملف:</b> ${q.answer}`;
+    document.getElementById("feedbackSteps").textContent = q.steps;
+  } else {
+    nextQuestion();
+  }
+}
+
+function skipQuestion(){
+  if(currentAnswered) return;
+  const q = currentQuestions[currentIndex];
+  sessionRecords.push({
+    question: q.prompt,
+    topicName: q.topicName,
+    userAnswer: "تم التخطي",
+    correctAnswer: q.answer,
+    steps: q.steps,
+    isCorrect: false
+  });
+  nextQuestion();
+}
+
+function nextQuestion(){
+  if(currentIndex + 1 < currentQuestions.length){
+    currentIndex++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults(){
+  const total = currentQuestions.length;
+  const correctCount = sessionRecords.filter(r => r.isCorrect).length;
+  const wrongCount = total - correctCount;
+  const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+  document.getElementById("finalScoreText").textContent = `${correctCount} / ${total}`;
+  document.getElementById("finalPercentText").textContent = `${pct}%`;
+  document.getElementById("finalCorrectText").textContent = `${correctCount}`;
+  document.getElementById("finalWrongText").textContent = `${wrongCount}`;
+  document.getElementById("resultSummaryText").textContent = `أنهيت ${total} أسئلة من ملفات الفيزياء بنسبة نجاح ${pct}%.`;
+
+  const list = document.getElementById("reviewList");
+  list.innerHTML = "";
+  sessionRecords.forEach((rec, i) => {
+    const item = document.createElement("div");
+    item.className = "review-item " + (rec.isCorrect ? "ok" : "bad");
+    item.innerHTML = `
+      <div style="font-size:12px;color:var(--muted);margin-bottom:4px">سؤال ${i + 1} · ${rec.topicName}</div>
+      <div style="font-weight:bold;margin-bottom:8px">${rec.question}</div>
+      <div style="font-size:14px"><b>إجابتك:</b> ${rec.userAnswer}</div>
+      <div style="font-size:14px;color:var(--ok);margin-top:4px"><b>الإجابة الصحيحة:</b> ${rec.correctAnswer}</div>
+      <div class="steps-box">${rec.steps}</div>
+    `;
+    list.appendChild(item);
+  });
+
+  showView("resultView");
+}
+
+function toggleTheme(){
+  const isLight = document.documentElement.classList.toggle("light");
+  localStorage.setItem("physicsTheme", isLight ? "light" : "dark");
+  document.getElementById("themeBtn").textContent = isLight ? "☾ الوضع الداكن" : "☀ الوضع الفاتح";
+}
+
+if(localStorage.getItem("physicsTheme") === "light"){
+  document.documentElement.classList.add("light");
+  document.getElementById("themeBtn").textContent = "☾ الوضع الداكن";
+}
+
+init();
+</script>
+</body>
+</html>
